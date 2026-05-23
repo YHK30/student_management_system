@@ -12,7 +12,7 @@ import jakarta.validation.constraints.AssertFalse;
 
 @Entity
 @Table(name="login_master")
-public class User {
+public class Users {
 	
 	@Id
 	@GeneratedValue(strategy = GenerationType.AUTO)
@@ -25,7 +25,7 @@ public class User {
 	private String password;
 	
 	@Column
-	private boolean isActive;
+	private boolean active;
 	
 	@Column
 	private String created_by;
@@ -64,11 +64,11 @@ public class User {
 	}
 
 	public boolean isActive() {
-		return isActive;
+		return active;
 	}
 
-	public void setActive(boolean isActive) {
-		this.isActive = isActive;
+	public void setActive(boolean active) {
+		this.active = active;
 	}
 
 	public String getCreated_by() {
@@ -105,7 +105,7 @@ public class User {
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(created_by, created_on, isActive, password, updated_by, updated_on, user_id, username);
+		return Objects.hash(created_by, created_on, active, password, updated_by, updated_on, user_id, username);
 	}
 
 	@Override
@@ -116,9 +116,9 @@ public class User {
 			return false;
 		if (getClass() != obj.getClass())
 			return false;
-		User other = (User) obj;
+		Users other = (Users) obj;
 		return Objects.equals(created_by, other.created_by) && Objects.equals(created_on, other.created_on)
-				&& isActive == other.isActive && Objects.equals(password, other.password)
+				&& active == other.active && Objects.equals(password, other.password)
 				&& Objects.equals(updated_by, other.updated_by) && Objects.equals(updated_on, other.updated_on)
 				&& Objects.equals(user_id, other.user_id) && Objects.equals(username, other.username);
 	}
@@ -126,7 +126,7 @@ public class User {
 	@Override
 	public String toString() {
 		return "User [user_id=" + user_id + ", username=" + username + ", password=" + password + ", isActive="
-				+ isActive + ", created_by=" + created_by + ", created_on=" + created_on + ", updated_on=" + updated_on
+				+ active + ", created_by=" + created_by + ", created_on=" + created_on + ", updated_on=" + updated_on
 				+ ", updated_by=" + updated_by + "]";
 	}
 
